@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulário</title>
+</head>
+<body>
+<h1>Cadastro de Produto</h1>
+<form method="POST" th:action="@{/produto/salvar}" th:object="${produto}">
+    <label>Nome:</label><br>
+    <input type="text" th:field="*{nome}" required><br>
+
+    <label>Descrição:</label><br>
+    <input type="text" th:field="*{descricao}"><br>
+
+    <label>Valor:</label><br>
+    <input type="number" th:field="*{valor}"><br>
+
+    <label>Quantidade:</label><br>
+    <input type="number" th:field="*{quantidade}"><br>
+
+    <label>Imagem:</label><br>
+    <input type="text" th:field="*{imagem}"><br>
+
+    <input type="reset" value="Limpar">
+    <input type="submit" value="Cadastrar">
+</form>
+</body>
+</html>
