@@ -22,4 +22,9 @@ public class Produto {
     private int quantidade;
     private String imagem;
 
+    @ManyToOne
+    @JoinColumn(name = "categoria_id")
+    private Categoria categoria;
+
+
 }

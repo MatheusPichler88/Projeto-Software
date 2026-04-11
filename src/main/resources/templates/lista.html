@@ -3,22 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <title>Lista de Produtos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </head>
-<body>
-<h1>Lista de Produtos</h1>
-<table border="1">
-    <thead>
-    <tr>
-        <th>Id</th>
-        <th>Nome</th>
-        <th>Descrição</th>
-        <th>Valor</th>
-        <th>Quantidade</th>
-        <th>Imagem</th>
-        <th>Editar</th>
-        <th>Excluir</th>
-    </tr>
-    </thead>
+<body class="container mt-4"> <h1>Lista de Produtos</h1>
+
+<table class="table table-striped"> <thead>
+<tr>
+    <th>Id</th>
+    <th>Nome</th>
+    <th>Descrição</th>
+    <th>Valor</th>
+    <th>Quantidade</th>
+    <th>Imagem</th>
+    <th>Editar</th>
+    <th>Excluir</th>
+</tr>
+</thead>
     <tbody>
     <tr th:each="produto : ${produtos}">
         <td th:text="${produto.id}"></td>
@@ -27,22 +28,25 @@
         <td th:text="${produto.valor}"></td>
         <td th:text="${produto.quantidade}"></td>
         <td>
-            <img th:src="${produto.imagem}" style="width: 50px" alt="Imagem do produto">
+            <img th:src="${produto.imagem}" style="width: 50px; height: auto;" alt="Imagem do produto">
         </td>
         <td>
-            <a th:href="@{/produto/editar/{id}(id=${produto.id})}">
-                <button type="button">Editar</button>
+            <a th:href="@{/produto/editar/{id}(id=${produto.id})}" class="btn btn-warning">
+                Editar
             </a>
         </td>
         <td>
-            <a th:href="@{/produto/excluir/{id}(id=${produto.id})}">
-                <button type="button">Excluir</button>
+            <a th:href="@{/produto/deletar/{id}(id=${produto.id})}" class="btn btn-danger"
+               onclick="return confirm('Deseja realmente excluir este produto?')">
+                Excluir
             </a>
         </td>
     </tr>
     </tbody>
 </table>
+
 <br>
-<a th:href="@{/produto/formulario}">Novo Item</a>
+<a th:href="@{/produto/formulario}" class="btn btn-primary">Novo Item</a>
+
 </body>
 </html>
