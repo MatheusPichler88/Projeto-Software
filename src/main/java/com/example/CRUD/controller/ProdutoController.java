@@ -2,6 +2,7 @@ package com.example.CRUD.controller;
 
 import com.example.CRUD.model.Produto;
 import com.example.CRUD.repository.ProdutoRepository;
+import com.example.CRUD.service.CategoriaService;
 import com.example.CRUD.service.ProdutoService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -15,14 +16,17 @@ import java.util.Optional;
 public class ProdutoController {
 
     private final ProdutoService produtoService;
+    private final CategoriaService categoriaService;
 
-    public ProdutoController(ProdutoService produtoService) {
+    public ProdutoController(ProdutoService produtoService, CategoriaService categoriaService) {
         this.produtoService = produtoService;
+        this.categoriaService = categoriaService;
     }
 
     @GetMapping("/formulario")
     public String exibirFormulario(Model model){
         model.addAttribute("produto", new Produto());
+        model.addAttribute("categorias", categoriaService.listarCategorias());
         return "formulario";
     }
 
@@ -47,8 +51,9 @@ public class ProdutoController {
 
     @GetMapping("/editar/{id}")
     public String editarProduto(@PathVariable int id, Model model) {
-        Optional<Produto> produto = produtoService.buscarProdutoPorId(id);
+        Produto produto = produtoService.buscarProdutoPorId(id).orElseThrow();
         model.addAttribute("produto", produto);
+        model.addAttribute("categorias", categoriaService.listarCategorias());
         return "formulario";
     }
     }

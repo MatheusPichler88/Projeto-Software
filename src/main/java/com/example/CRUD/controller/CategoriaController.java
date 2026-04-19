@@ -17,9 +17,10 @@ public class CategoriaController {
         this.categoriaService = categoriaService;
     }
 
+    @GetMapping("/formulario")
     public String exibirFormulario(Model model){
         model.addAttribute("categoria", new Categoria());
-        return "formulario";
+        return "formulario-categoria";
     }
 
     @PostMapping("/salvar")
@@ -32,10 +33,10 @@ public class CategoriaController {
     public String listarCategorias(Model model){
         List<Categoria> categorias = categoriaService.listarCategorias();
         model.addAttribute("categorias", categorias);
-        return "lista";
+        return "lista-categoria";
     }
 
-    @GetMapping("/deletar/{id}")
+    @GetMapping("/excluir/{id}")
     public String deletarCategoria(@PathVariable int id){
         categoriaService.deletarCategoria(id);
         return "redirect:/categoria/listar";
@@ -43,9 +44,9 @@ public class CategoriaController {
 
     @GetMapping("/editar/{id}")
     public String editarCategoria(@PathVariable int id, Model model) {
-        Optional<Categoria> categoria = categoriaService.buscarCategoriaPorId(id);
+        Categoria categoria = categoriaService.buscarCategoriaPorId(id).orElseThrow();
         model.addAttribute("categoria", categoria);
-        return "formulario";
+        return "formulario-categoria";
     }
 
 
