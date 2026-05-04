@@ -1,0 +1,56 @@
+Diagrama de Casos de Uso - Realização de compras em Site
+
+Descritivo de Casos de Uso
+
+1- Acessar Site
+2 - Sis Exibir Pg Inicial e lista de produtos
+3 - Pesquisar pelo Livro Eng. Software "Pressman"
+4 - Sis exibe pesquisa do livro
+5 - Usuário seleciona o livro desejado
+6 - Sistema exibe pag descritiva do livro
+7 - User clicka em comprar
+8 - Sistema solicita login  / criação de conta
+9 - Exibe o carrinho
+10 - Usuário escolhe forma de pagamento e confirmar endereço
+
+
+Diagrama de Caso de Uso
+
+
+
+Componentes: 
+
+Boneco de palito 
+
+Epsen - Balões de Casos de Uso (Composto por no max 3 palavras, (AÇÃO,))
+
+__________  (Interação) * Não pode ter seta 
+
+-------> (Esses dois só acontece entre os balões, não pode usar entre agente e balões)
+<------
+
+Triangulo (Herança)
+
+
+
+Objetivo: colocar todos os requisitos funcionais do programa e quem interage com o programa, é pra ser um diagrama simples, sem muito balão e sem mt seta.
+
+
+
+Exemplo: Boneco(Atores) interage com os balões (Realizar Saque) (Realizar Deposito) (Realizar Transferencia) (Verificar Saldo) (Imprimir Extrato)
+
+
+Descritivo de casos de Uso:
+
+Selecioanr botao direito do mouse no botao e clicar UseCase Description
+
+- UseCase: Realizar Saque
+Summary (Descrição da funcionalidade) Essa funcionalidade tem como funcionalidade o cliente poder sacar dinheiro da sua conta.
+Actor (Atores)
+Precondition () Realizar Login, Solicitar matricula (Condições obvias não precisa aparecer)
+PostCondition
+BaseSequence (Passo a passo) Menor caminho pra chegar no resultado
+Branch Sequence (Alteração no passo a passo, como se fosse um if) ex: 3.1 ... --- Desvio de caminho
+Exception Sequence (Ex: Errar a senha e bloquear o cartao, Banco estar em manutenção) -- Normalmente acontece quando o objeto interfere conseguir o resultado
+Sub UseCase
+Note(Regras de negocios)
