@@ -54,3 +54,6 @@ Branch Sequence (Alteração no passo a passo, como se fosse um if) ex: 3.1 ... 
 Exception Sequence (Ex: Errar a senha e bloquear o cartao, Banco estar em manutenção) -- Normalmente acontece quando o objeto interfere conseguir o resultado
 Sub UseCase
 Note(Regras de negocios)
+
+
+Usar o app Astah
